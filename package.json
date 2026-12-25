@@ -1,0 +1,14 @@
+{
+  "name": "badminton-ai-coach-v2",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": ["apps/web", "apps/api"],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build": "npm --workspace apps/web run build && npm --workspace apps/api run build",
+    "start:api": "npm --workspace apps/api run start"
+  },
+  "devDependencies": { "concurrently": "^9.1.2" }
+}

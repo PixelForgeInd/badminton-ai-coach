@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MatchStatus {
+  RECEIVED
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum MatchFormat {
+  SINGLES
+  DOUBLES
+  UNKNOWN
+}
+
+model Match {
+  id        String      @id @default(cuid())
+  title     String
+  sourceUrl String      @unique
+  source    String      @default("dashboard")
+  format    MatchFormat @default(UNKNOWN)
+  status    MatchStatus @default(RECEIVED)
+  notes     String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  analysis  Analysis?
+}
+
+model Analysis {
+  id           String        @id @default(cuid())
+  matchId      String        @unique
+  match        Match         @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  summary      String?
+  model        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  observations Observation[]
+}
+
+model Observation {
+  id             String   @id @default(cuid())
+  analysisId     String
+  analysis       Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  category       String
+  title          String
+  explanation    String
+  recommendation String
+  startSeconds   Int?
+  endSeconds     Int?
+  priority       String   @default("MEDIUM")
+  confidence     Float?
+  createdAt      DateTime @default(now())
+}
