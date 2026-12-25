@@ -4,7 +4,7 @@ import cors from 'cors'
 import { z } from 'zod'
 
 const app = express()
-const port = Number(process.env.PORT || 4001)
+const port = Number(process.env.PORT || 9001)
 app.use(cors({ origin: process.env.WEB_ORIGIN || 'http://localhost:5180' }))
 app.use(express.json({ limit: '1mb' }))
 

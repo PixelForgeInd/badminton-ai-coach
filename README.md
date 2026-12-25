@@ -1,6 +1,6 @@
 # Rally — Badminton AI Coach (V2 test build)
 
-A local-first badminton match library and coaching workspace. This V2 test build uses **Vite on port 5180** and an **Express API on port 4001**.
+A local-first badminton match library and coaching workspace. This V2 test build uses **Vite on port 5180** and an **Express API on port 9001**.
 
 ## Requirements
 - Node.js 20+
@@ -11,7 +11,7 @@ A local-first badminton match library and coaching workspace. This V2 test build
 npm install
 npm run dev
 ```
-Open http://localhost:5180. The API health endpoint is http://localhost:4001/health.
+Open http://localhost:5180. The API health endpoint is http://localhost:9001/health.
 
 ## Workspace
 - Add YouTube match links and keep a browser-local match library.
